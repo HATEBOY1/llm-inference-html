@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Космическая обсерватория</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <header class="header">
+    <div class="logo">🪐 <span>Космо-Обсерватория</span></div>
+    <nav class="nav">
+      <a href="#planets">Планеты</a>
+      <a href="#about">О проекте</a>
+      <button class="btn btn-ghost" id="openChatBtn">Ассистент ✨</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Исследуй Солнечную систему</h1>
+      <p>Интерактивный гид по планетам с AI-ассистентом, который ответит на любой вопрос.</p>
+      <button class="btn btn-primary" id="heroChatBtn">Спросить ассистента</button>
+    </section>
+
+    <section id="planets" class="planets-section">
+      <h2>Планеты</h2>
+      <div class="planets-grid" id="planetsGrid"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>О проекте</h2>
+      <p>Демо-сайт на голом HTML/CSS/JS. Ассистент использует OpenAI-совместимый API и знает контекст открытой планеты.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Космо-Обсерватория. Данные — для демонстрации.</p>
+  </footer>
+
+  <!-- Модалка планеты -->
+  <div class="modal" id="planetModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Панель чата -->
+  <aside class="chat-panel" id="chatPanel" aria-hidden="true">
+    <div class="chat-header">
+      <span>AI-ассистент</span>
+      <div>
+        <button class="btn btn-ghost btn-sm" id="chatSettingsBtn" title="Настройки API">⚙️</button>
+        <button class="btn btn-ghost btn-sm" id="chatCloseBtn" aria-label="Закрыть">×</button>
+      </div>
+    </div>
+
+    <!-- <div class="chat-settings" id="chatSettings" hidden>
+      <label>API URL
+        <input type="text" id="apiUrl" placeholder="https://api.openai.com/v1/chat/completions" />
+      </label>
+      <label>API Key
+        <input type="password" id="apiKey" placeholder="sk-..." />
+      </label>
+      <label>Модель
+        <input type="text" id="apiModel" placeholder="gpt-4o-mini" />
+      </label>
+      <button class="btn btn-primary btn-sm" id="saveSettingsBtn">Сохранить</button>
+      <p class="hint">Ключ хранится в localStorage. Для продакшена используйте серверный прокси.</p>
+    </div> -->
+
+    
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-bot">Привет! Спроси меня о любой планете 🌌</div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Например: почему Марс красный?" autocomplete="off" />
+      <button type="submit" class="btn btn-primary">➤</button>
+    </form>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
