@@ -29,7 +29,7 @@ const PLANETS = [
 /* ===================== КОНФИГ БЭКЕНДА ===================== */
 // Адрес Python-бэкенда (FastAPI + GigaChat).
 // В продакшене замените на относительный путь "/api/chat", если фронт и бэк на одном домене.
-const API_BASE = "http://localhost:8000";
+const API_BASE = "";
 const CHAT_ENDPOINT = `${API_BASE}/api/chat`;
 
 /* ===================== РЕНДЕР ===================== */
